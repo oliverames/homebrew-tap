@@ -1,6 +1,6 @@
 cask "ping-warden" do
-  version "4.4.2"
-  sha256 "ca39c3d4be86df6c99d943e527cd2594f8430120526dc1e8f0e624549699a3d6"
+  version "4.4.3"
+  sha256 "d02e2bef05a9c878054c442b13994fc8894fdb9f84f0ff41e619fc7952574678"
 
   url "https://github.com/oliverames/ping-warden/releases/download/v#{version}/PingWarden-#{version}.dmg"
   name "Ping Warden"
