@@ -40,6 +40,17 @@ Casks for apps made by other developers that Homebrew's main cask repository doe
 brew install --cask oliverames/tap/supercharge
 ```
 
+## Claude (Latest channel)
+
+Homebrew's `claude` cask follows the Stable release channel of the Claude desktop app. `claude@latest` follows Anthropic's Latest channel instead, which publishes new builds more often.
+
+```sh
+brew uninstall --cask claude
+brew install --cask oliverames/tap/claude@latest
+```
+
+Uninstalling quits Claude and removes the app, but keeps your settings. The two casks can't be installed together. Claude updates itself, so also set **Release channel** to **Latest** in the app's settings; the cask sets only the version installed by Homebrew.
+
 ## frames-cli
 
 [frames-cli](https://github.com/viticci/frames-cli) by Federico Viticci frames screenshots and screen recordings with official Apple device bezels. This formula installs the tagged release with Python and Pillow.
