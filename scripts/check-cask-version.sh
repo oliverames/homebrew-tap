@@ -2,7 +2,7 @@
 # check-cask-version.sh — fail if the cask version lags the latest GitHub release.
 #
 # Read-only: parses Casks/ping-warden.rb and queries
-# `gh release list --repo oliverames/ping-warden --limit 1`.
+# `gh release view --repo oliverames/ping-warden --json tagName --jq '.tagName'`.
 # Exit 0 = cask matches latest release, 1 = mismatch (bump cask+sha),
 # 2 = tooling failure (gh missing/failed, no release, cask unparseable).
 # Deps: bash, gh. Override the cask path with CASK_FILE (for tests).
@@ -44,14 +44,23 @@ if [ -z "$cask_version" ]; then
   exit 2
 fi
 
-if ! release_tag="$(gh release list --repo "$REPO" --limit 1 --json tagName --jq '.[0].tagName' 2>&1)"; then
-  echo "ERROR (tooling): 'gh release list --repo $REPO --limit 1' failed (missing/unauthenticated gh?):" >&2
-  echo "$release_tag" >&2
+gh_stderr="$(mktemp)" || {
+  echo "ERROR (tooling): could not create temporary file." >&2
+  exit 2
+}
+trap 'rm -f "$gh_stderr"' EXIT
+
+if ! release_tag="$(gh release view --repo "$REPO" --json tagName --jq '.tagName' 2>"$gh_stderr")"; then
+  echo "ERROR (tooling): 'gh release view --repo $REPO' failed (missing/unauthenticated gh?):" >&2
+  cat "$gh_stderr" >&2
   exit 2
 fi
 
 if [ -z "$release_tag" ] || [ "$release_tag" = "null" ]; then
   echo "ERROR (tooling): no release found for $REPO (gh returned: '${release_tag:-empty}')." >&2
+  if [ -s "$gh_stderr" ]; then
+    cat "$gh_stderr" >&2
+  fi
   exit 2
 fi
 
