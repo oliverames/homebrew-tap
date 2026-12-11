@@ -10,7 +10,7 @@ Homebrew casks for Oliver Ames' own apps.
 brew install --cask oliverames/tap/ping-warden
 ```
 
-Ping Warden updates itself through Sparkle, so you don't need `brew upgrade` to stay current. The cask's `livecheck` follows the same update feed, and the cask is bumped to each new release.
+Ping Warden updates itself through Sparkle, so you don't need `brew upgrade` to stay current. The cask's `livecheck` follows the same update feed, and the cask is bumped to each new release. After each GitHub release, run `scripts/check-cask-version.sh` to verify the cask matches it.
 
 To remove it:
 
