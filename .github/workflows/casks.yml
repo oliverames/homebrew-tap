@@ -1,0 +1,56 @@
+name: Casks
+
+on:
+  push:
+    paths: ["Casks/**", "scripts/**", ".github/workflows/casks.yml"]
+  pull_request:
+    paths: ["Casks/**", "scripts/**", ".github/workflows/casks.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: casks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Audit, install and remove each cask
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      # Checks out this commit as the oliverames/tap tap.
+      - name: Set up Homebrew
+        id: brew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Trust this tap on the runner
+        run: brew trust --tap oliverames/tap
+
+      - name: Check style
+        run: brew style oliverames/tap
+
+      - name: Audit
+        run: brew audit --cask --strict --online --tap oliverames/tap
+
+      - name: Compare with the latest releases
+        working-directory: ${{ steps.brew.outputs.repository-path }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/check-cask-version.sh
+
+      - name: Install, verify and remove
+        working-directory: ${{ steps.brew.outputs.repository-path }}
+        run: |
+          for file in Casks/*.rb; do
+            cask="$(basename "$file" .rb)"
+            app="/Applications/$(sed -nE 's/^  app "([^"]+)"$/\1/p' "$file")"
+            echo "::group::$cask"
+            brew install --cask "oliverames/tap/$cask"
+            codesign --verify --deep --strict "$app"
+            spctl --assess --verbose "$app"
+            brew uninstall --cask "oliverames/tap/$cask"
+            if [ -e "$app" ]; then echo "$app is still there after uninstall" >&2; exit 1; fi
+            echo "::endgroup::"
+          done
