@@ -1,6 +1,6 @@
 cask "imcp-plus" do
-  version "2.0.0-beta.12"
-  sha256 "f0a06178e62b8a1237820218528b93657a798c9948522f9d906e6f7f5618366d"
+  version "2.0.0-beta.13"
+  sha256 "8c6503aca18bc7dd24ea038873d958f3003ae20f9c1d1282c08adc6604f88895"
 
   url "https://github.com/oliverames/iMCP-plus/releases/download/#{version}/iMCP.zip"
   name "iMCP+"
