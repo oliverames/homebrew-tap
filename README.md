@@ -1,6 +1,21 @@
-# Oliver Ames' Homebrew tap
+<h1 align="center">Homebrew tap</h1>
 
-Homebrew casks for Oliver Ames' own apps.
+<p align="center">
+  <strong>Install my Mac apps with Homebrew</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/oliverames/homebrew-tap/actions/workflows/casks.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/oliverames/homebrew-tap/casks.yml?style=flat-square&color=f5a542&label=casks" alt="Casks workflow">
+  </a>
+  <a href="https://www.buymeacoffee.com/oliverames">
+    <img src="https://img.shields.io/badge/Buy_Me_a_Coffee-support-f5a542?style=flat-square&logo=buy-me-a-coffee&logoColor=white" alt="Buy Me a Coffee">
+  </a>
+</p>
+
+---
+
+This is my Homebrew tap, the place Homebrew looks to install my own apps. It has casks for Ping Warden and iMCP+.
 
 ## Ping Warden
 
@@ -39,3 +54,20 @@ brew uninstall --cask oliverames/tap/imcp-plus
 # also delete settings, saved access and caches
 brew uninstall --zap --cask oliverames/tap/imcp-plus
 ```
+
+---
+
+<p align="center">
+  <a href="https://www.buymeacoffee.com/oliverames">
+    <img src="https://img.shields.io/badge/Buy_Me_a_Coffee-support-f5a542?style=for-the-badge&logo=buy-me-a-coffee&logoColor=white" alt="Buy Me a Coffee">
+  </a>
+</p>
+
+<p align="center">
+  <sub>
+    Built by <a href="https://ames.consulting">Oliver Ames</a> in Vermont
+    &bull; <a href="https://github.com/oliverames">GitHub</a>
+    &bull; <a href="https://linkedin.com/in/oliverames">LinkedIn</a>
+    &bull; <a href="https://bsky.app/profile/oliverames.bsky.social">Bluesky</a>
+  </sub>
+</p>
