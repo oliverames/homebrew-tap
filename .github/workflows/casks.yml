@@ -17,6 +17,7 @@ concurrency:
 jobs:
   test:
     name: Audit, install and remove each cask
+    # Any Mac will do here, which leaves the scarcer xcode-27 machines to the app tests.
     runs-on: macos-latest
     timeout-minutes: 20
     steps:
